@@ -1,13 +1,33 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>18 段纯篮球数码管模拟器 (Basketball Segment Display)</title>
+
+  <meta name="description" content="基于 18 段纯篮球接缝拓扑的交互式数码管模拟器，完整还原 A–Z 字模对照表，支持单段点击编辑与 C 数组 / JSON 位掩码导出。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Basketball Segment Display" />
+  <meta property="og:title" content="篮球数码管模拟器 (18 段纯接缝拓扑)" />
+  <meta property="og:description" content="用 18 条篮球接缝拼出完整 A–Z 字母：支持多管联动输入、纸面手绘对照主题、点击单段编辑及 C 数组 / JSON 段码导出。" />
+  <meta property="og:url" content="https://cubewhy.dev/tools/basketball-studio" />
+  <meta property="og:image" content="https://cubewhy.dev/tools/basketball-og-preview.png" />
+  <meta property="og:image:alt" content="篮球数码管 18 段拓扑与 A–Z 字模对照表预览" />
+  <meta property="og:image:width" content="1994" />
+  <meta property="og:image:height" content="841" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="篮球数码管模拟器 (18 段纯接缝拓扑)" />
+  <meta name="twitter:description" content="用 18 条篮球接缝拼出完整 A–Z 字母：支持点击编辑、多主题切换与位掩码导出。" />
+  <meta name="twitter:image" content="https://cubewhy.dev/tools/basketball-og-preview.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     /* 主题变量：默认 LED 橙光 */
     :root {
@@ -196,6 +216,7 @@
     }
   </style>
 </head>
+
 <body class="antialiased">
   <!-- 顶部标题与控制栏 -->
   <header class="border-b" style="border-color: var(--border-main); background-color: var(--bg-panel);">
@@ -207,14 +228,17 @@
               <circle cx="60" cy="60" r="46" fill="none" stroke="var(--accent)" stroke-width="5.5" />
               <line x1="14" y1="60" x2="106" y2="60" stroke="var(--accent)" stroke-width="4.5" />
               <line x1="60" y1="14" x2="60" y2="106" stroke="var(--accent)" stroke-width="4.5" />
-              <path d="M 29.15 23.23 A 52.95 52.95 0 0 1 44 60 A 52.95 52.95 0 0 1 29.15 96.77" fill="none" stroke="var(--accent)" stroke-width="4.5" />
-              <path d="M 90.85 23.23 A 52.95 52.95 0 0 0 76 60 A 52.95 52.95 0 0 0 90.85 96.77" fill="none" stroke="var(--accent)" stroke-width="4.5" />
+              <path d="M 29.15 23.23 A 52.95 52.95 0 0 1 44 60 A 52.95 52.95 0 0 1 29.15 96.77" fill="none"
+                stroke="var(--accent)" stroke-width="4.5" />
+              <path d="M 90.85 23.23 A 52.95 52.95 0 0 0 76 60 A 52.95 52.95 0 0 0 90.85 96.77" fill="none"
+                stroke="var(--accent)" stroke-width="4.5" />
             </svg>
           </div>
           <div>
             <h1 class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
               18 段纯篮球数码管模拟器
-              <span class="text-[11px] font-mono-code font-medium px-2 py-0.5 rounded-md well" style="color: var(--text-muted);">18-SEG PURE</span>
+              <span class="text-[11px] font-mono-code font-medium px-2 py-0.5 rounded-md well"
+                style="color: var(--text-muted);">18-SEG PURE</span>
             </h1>
             <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
               严格由篮球 18 条原子接缝构成 A–Z，无任何额外斜线或自定义笔画。
@@ -224,16 +248,20 @@
 
         <!-- 主题切换 -->
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="主题切换">
-          <button type="button" data-theme-btn="orange" class="theme-btn ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+          <button type="button" data-theme-btn="orange"
+            class="theme-btn ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#ff6b1a]"></span>LED 橙光
           </button>
-          <button type="button" data-theme-btn="red" class="theme-btn ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+          <button type="button" data-theme-btn="red"
+            class="theme-btn ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#ff3b3b]"></span>经典红光
           </button>
-          <button type="button" data-theme-btn="green" class="theme-btn ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+          <button type="button" data-theme-btn="green"
+            class="theme-btn ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#22f07a]"></span>荧光绿
           </button>
-          <button type="button" data-theme-btn="paper" class="theme-btn ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+          <button type="button" data-theme-btn="paper"
+            class="theme-btn ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-[#18181b] border border-stone-400"></span>纸面手绘
           </button>
         </div>
@@ -242,25 +270,22 @@
       <!-- 文本输入与显示开关 -->
       <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
         <div class="flex-1 flex gap-2">
-          <input
-            id="textInput"
-            type="text"
-            value="HELLO WORLD"
-            maxlength="48"
-            placeholder="输入 A-Z 与空格..."
+          <input id="textInput" type="text" value="HELLO WORLD" maxlength="48" placeholder="输入 A-Z 与空格..."
             class="w-full rounded-xl well px-3.5 py-2 text-sm sm:text-base font-mono-code uppercase tracking-widest focus:outline-none"
-            style="color: var(--text-main);"
-          />
-          <button id="clearTextBtn" type="button" class="ctrl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium shrink-0">
+            style="color: var(--text-main);" />
+          <button id="clearTextBtn" type="button"
+            class="ctrl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium shrink-0">
             清空
           </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="toggleGhostBtn" type="button" aria-pressed="true" class="ctrl-btn ctrl-btn-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">
+          <button id="toggleGhostBtn" type="button" aria-pressed="true"
+            class="ctrl-btn ctrl-btn-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium">
             未亮骨架：显示
           </button>
-          <button id="toggleMarqueeBtn" type="button" aria-pressed="false" class="ctrl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <button id="toggleMarqueeBtn" type="button" aria-pressed="false"
+            class="ctrl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5">
             <span id="marqueeIndicator" class="w-2 h-2 rounded-full bg-slate-500"></span>
             滚动播放
           </button>
@@ -274,14 +299,16 @@
     <section class="panel rounded-2xl p-4 sm:p-6">
       <div class="flex items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-mono-code uppercase px-2 py-0.5 rounded well" style="color: var(--text-muted);">LIVE-DISPLAY</span>
+          <span class="text-[11px] font-mono-code uppercase px-2 py-0.5 rounded well"
+            style="color: var(--text-muted);">LIVE-DISPLAY</span>
           <h2 class="text-sm sm:text-base font-semibold">实时多管显示</h2>
         </div>
         <span id="displayMeta" class="text-xs font-mono-code" style="color: var(--text-muted);">11 字符</span>
       </div>
 
       <div class="well rounded-xl p-4 sm:p-5">
-        <div id="multiTubeRow" class="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 min-h-[112px]">
+        <div id="multiTubeRow"
+          class="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 min-h-[112px]">
           <!-- JS 动态渲染 -->
         </div>
       </div>
@@ -291,7 +318,8 @@
     <section class="panel rounded-2xl p-4 sm:p-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-mono-code uppercase px-2 py-0.5 rounded well" style="color: var(--text-muted);">A–Z MATRIX</span>
+          <span class="text-[11px] font-mono-code uppercase px-2 py-0.5 rounded well"
+            style="color: var(--text-muted);">A–Z MATRIX</span>
           <h2 class="text-sm sm:text-base font-semibold">A–Z 完整字模对照表（7 列）</h2>
         </div>
         <span class="text-xs" style="color: var(--text-muted);">点击任意字母载入下方 18 段编辑器检视或修改</span>
@@ -306,27 +334,35 @@
     <section class="panel rounded-2xl p-4 sm:p-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-mono-code uppercase px-2 py-0.5 rounded well" style="color: var(--text-muted);">18-SEG EDITOR</span>
+          <span class="text-[11px] font-mono-code uppercase px-2 py-0.5 rounded well"
+            style="color: var(--text-muted);">18-SEG EDITOR</span>
           <h2 class="text-sm sm:text-base font-semibold">
-            交互式 18 段编辑器 · 当前字母 <span id="editorLetterBadge" class="font-mono-code px-2 py-0.5 rounded well ml-1">A</span>
+            交互式 18 段编辑器 · 当前字母 <span id="editorLetterBadge"
+              class="font-mono-code px-2 py-0.5 rounded well ml-1">A</span>
           </h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="editorResetBtn" type="button" class="ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium">重置当前字母</button>
-          <button id="editorClearBtn" type="button" class="ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium">清空</button>
-          <button id="editorAllOnBtn" type="button" class="ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium">全亮</button>
+          <button id="editorResetBtn" type="button"
+            class="ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium">重置当前字母</button>
+          <button id="editorClearBtn" type="button"
+            class="ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium">清空</button>
+          <button id="editorAllOnBtn" type="button"
+            class="ctrl-btn px-3 py-1.5 rounded-lg text-xs font-medium">全亮</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- 左侧大号交互管 -->
         <div class="lg:col-span-5 flex flex-col items-center">
-          <div class="w-full max-w-[300px] aspect-square well rounded-2xl p-3 relative flex items-center justify-center">
+          <div
+            class="w-full max-w-[300px] aspect-square well rounded-2xl p-3 relative flex items-center justify-center">
             <svg id="editorSvg" viewBox="0 0 120 120" class="w-full h-full select-none" aria-label="18段篮球数码管编辑器">
               <!-- JS 动态渲染 -->
             </svg>
-            <div id="hoverBadge" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md text-[11px] font-mono-code panel whitespace-nowrap pointer-events-none" style="color: var(--text-muted);">
+            <div id="hoverBadge"
+              class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md text-[11px] font-mono-code panel whitespace-nowrap pointer-events-none"
+              style="color: var(--text-muted);">
               悬停或点击接缝切换亮灭
             </div>
           </div>
@@ -338,7 +374,8 @@
             <div class="well rounded-xl p-3.5">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs" style="color: var(--text-muted);">十六进制段码 (18-bit Hex)</span>
-                <button id="copyHexBtn" type="button" class="text-[11px] font-mono-code underline" style="color: var(--accent);">复制</button>
+                <button id="copyHexBtn" type="button" class="text-[11px] font-mono-code underline"
+                  style="color: var(--accent);">复制</button>
               </div>
               <div id="hexReadout" class="font-mono-code text-2xl font-bold tracking-wider">0x00000</div>
             </div>
@@ -346,12 +383,15 @@
             <div class="well rounded-xl p-3.5">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs" style="color: var(--text-muted);">点亮段数</span>
-                <span id="bitCountReadout" class="text-[11px] font-mono-code" style="color: var(--text-muted);">0 / 18</span>
+                <span id="bitCountReadout" class="text-[11px] font-mono-code" style="color: var(--text-muted);">0 /
+                  18</span>
               </div>
-              <div id="binReadout" class="font-mono-code text-xs sm:text-sm font-semibold tracking-wider break-all mt-1.5">
+              <div id="binReadout"
+                class="font-mono-code text-xs sm:text-sm font-semibold tracking-wider break-all mt-1.5">
                 00 0000 0000 0000 0000
               </div>
-              <div class="text-[10px] font-mono-code mt-1" style="color: var(--text-dim);">MSB (bit 17: cr_b) → LSB (bit 0: o_tl_t)</div>
+              <div class="text-[10px] font-mono-code mt-1" style="color: var(--text-dim);">MSB (bit 17: cr_b) → LSB (bit
+                0: o_tl_t)</div>
             </div>
           </div>
 
@@ -365,10 +405,12 @@
 
           <!-- 导出按钮 -->
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button id="copyCArrayBtn" type="button" class="ctrl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono-code font-medium">
+            <button id="copyCArrayBtn" type="button"
+              class="ctrl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono-code font-medium">
               复制 C 数组段码表
             </button>
-            <button id="copyJsonBtn" type="button" class="ctrl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono-code font-medium">
+            <button id="copyJsonBtn" type="button"
+              class="ctrl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono-code font-medium">
               复制 JSON 段码表
             </button>
           </div>
@@ -378,7 +420,8 @@
   </main>
 
   <!-- Toast 轻提示 -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 pointer-events-none px-4 py-2.5 rounded-xl panel text-xs sm:text-sm font-medium shadow-lg">
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 pointer-events-none px-4 py-2.5 rounded-xl panel text-xs sm:text-sm font-medium shadow-lg">
     已复制到剪贴板
   </div>
 
@@ -389,27 +432,27 @@
      */
     const SEGMENTS = [
       // 外圈 8 段圆弧 (R = 48)
-      { id: 'o_tl_t', label: '外圈·左上-顶', d: 'M 29.15 23.23 A 48 48 0 0 1 60 12' },
-      { id: 'o_t_tr', label: '外圈·顶-右上', d: 'M 60 12 A 48 48 0 0 1 90.85 23.23' },
-      { id: 'o_tr_r', label: '外圈·右上-右', d: 'M 90.85 23.23 A 48 48 0 0 1 108 60' },
-      { id: 'o_r_br', label: '外圈·右-右下', d: 'M 108 60 A 48 48 0 0 1 90.85 96.77' },
-      { id: 'o_br_b', label: '外圈·右下-底', d: 'M 90.85 96.77 A 48 48 0 0 1 60 108' },
-      { id: 'o_b_bl', label: '外圈·底-左下', d: 'M 60 108 A 48 48 0 0 1 29.15 96.77' },
-      { id: 'o_bl_l', label: '外圈·左下-左', d: 'M 29.15 96.77 A 48 48 0 0 1 12 60' },
-      { id: 'o_l_tl', label: '外圈·左-左上', d: 'M 12 60 A 48 48 0 0 1 29.15 23.23' },
+      {id: 'o_tl_t', label: '外圈·左上-顶', d: 'M 29.15 23.23 A 48 48 0 0 1 60 12'},
+      {id: 'o_t_tr', label: '外圈·顶-右上', d: 'M 60 12 A 48 48 0 0 1 90.85 23.23'},
+      {id: 'o_tr_r', label: '外圈·右上-右', d: 'M 90.85 23.23 A 48 48 0 0 1 108 60'},
+      {id: 'o_r_br', label: '外圈·右-右下', d: 'M 108 60 A 48 48 0 0 1 90.85 96.77'},
+      {id: 'o_br_b', label: '外圈·右下-底', d: 'M 90.85 96.77 A 48 48 0 0 1 60 108'},
+      {id: 'o_b_bl', label: '外圈·底-左下', d: 'M 60 108 A 48 48 0 0 1 29.15 96.77'},
+      {id: 'o_bl_l', label: '外圈·左下-左', d: 'M 29.15 96.77 A 48 48 0 0 1 12 60'},
+      {id: 'o_l_tl', label: '外圈·左-左上', d: 'M 12 60 A 48 48 0 0 1 29.15 23.23'},
       // 水平中线 4 段 (y = 60)
-      { id: 'h_ll',   label: '横线·最左段', d: 'M 12 60 L 44 60' },
-      { id: 'h_lc',   label: '横线·中左段', d: 'M 44 60 L 60 60' },
-      { id: 'h_cr',   label: '横线·中右段', d: 'M 60 60 L 76 60' },
-      { id: 'h_rr',   label: '横线·最右段', d: 'M 76 60 L 108 60' },
+      {id: 'h_ll', label: '横线·最左段', d: 'M 12 60 L 44 60'},
+      {id: 'h_lc', label: '横线·中左段', d: 'M 44 60 L 60 60'},
+      {id: 'h_cr', label: '横线·中右段', d: 'M 60 60 L 76 60'},
+      {id: 'h_rr', label: '横线·最右段', d: 'M 76 60 L 108 60'},
       // 垂直中线 2 段 (x = 60)
-      { id: 'v_t',    label: '竖线·上半段', d: 'M 60 12 L 60 60' },
-      { id: 'v_b',    label: '竖线·下半段', d: 'M 60 60 L 60 108' },
+      {id: 'v_t', label: '竖线·上半段', d: 'M 60 12 L 60 60'},
+      {id: 'v_b', label: '竖线·下半段', d: 'M 60 60 L 60 108'},
       // 内侧篮球弧线 4 段 (R = 52.95)
-      { id: 'cl_t',   label: '左弧·上半段', d: 'M 29.15 23.23 A 52.95 52.95 0 0 1 44 60' },
-      { id: 'cl_b',   label: '左弧·下半段', d: 'M 44 60 A 52.95 52.95 0 0 1 29.15 96.77' },
-      { id: 'cr_t',   label: '右弧·上半段', d: 'M 90.85 23.23 A 52.95 52.95 0 0 0 76 60' },
-      { id: 'cr_b',   label: '右弧·下半段', d: 'M 76 60 A 52.95 52.95 0 0 0 90.85 96.77' },
+      {id: 'cl_t', label: '左弧·上半段', d: 'M 29.15 23.23 A 52.95 52.95 0 0 1 44 60'},
+      {id: 'cl_b', label: '左弧·下半段', d: 'M 44 60 A 52.95 52.95 0 0 1 29.15 96.77'},
+      {id: 'cr_t', label: '右弧·上半段', d: 'M 90.85 23.23 A 52.95 52.95 0 0 0 76 60'},
+      {id: 'cr_b', label: '右弧·下半段', d: 'M 76 60 A 52.95 52.95 0 0 0 90.85 96.77'},
     ];
 
     const SEG_INDEX = Object.fromEntries(SEGMENTS.map((s, idx) => [s.id, idx]));
@@ -832,4 +875,5 @@
     window.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
+
 </html>
